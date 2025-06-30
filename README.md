@@ -4,8 +4,8 @@
 
 <p>
     <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-lightgrey.svg" alt="License: MIT"></a>
-    <img src="https://img.shields.io/github/actions/workflow/status/tuanlda78202/nvims/ci.yaml?branch=main&label=ci&logo=github" alt="CI Status">
-    <img src="https://img.shields.io/github/last-commit/tuanlda78202/nvims" alt="Last Commit">
+    <img src="https://img.shields.io/github/actions/workflow/status/PhanVanHoangAnh/nvims/ci.yaml?branch=main&label=ci&logo=github" alt="CI Status">
+    <img src="https://img.shields.io/github/last-commit/PhanVanHoangAnh/nvims" alt="Last Commit">
 </p>
 
 [Installation](#installation) | [Features](#features) | [Docs](#documents)
@@ -15,23 +15,23 @@
 
 ## Installation
 
-* [Neovim](https://github.com/neovim/neovim/blob/master/INSTALL.md) (v0.11.1)
-* [Nerd Font](https://github.com/ryanoasis/nerd-fonts) (MesloLGS Nerd Font Mono)
-* [iTerm2](https://iterm2.com/) (optional for Mac)
+- [Neovim](https://github.com/neovim/neovim/blob/master/INSTALL.md) (v0.11.1)
+- [Nerd Font](https://github.com/ryanoasis/nerd-fonts) (MesloLGS Nerd Font Mono)
+- [iTerm2](https://iterm2.com/) (optional for Mac)
 
 ```bash
-git clone https://github.com/tuanlda78202/nvims.git ~/.config/nvim && nvim
+git clone https://github.com/PhanVanHoangAnh/nvims.git ~/.config/nvim && nvim
 ```
 
 ## Features
 
 | ![llama.cpp](https://github.com/user-attachments/assets/5bba23a0-d47b-4e98-991f-60cd62cb779d) |
-|:--:|
-| `llama.cpp`|
+| :-------------------------------------------------------------------------------------------: |
+|                                          `llama.cpp`                                          |
 
-| ![working](https://github.com/user-attachments/assets/68661b6c-f54f-4d6e-892b-bd04c60286f4) |
-|:--:|
-| [`tmux`](https://github.com/tmux/tmux/wiki) + `nvims` + [`gemini-cli`](https://github.com/google-gemini/gemini-cli)|
+|             ![working](https://github.com/user-attachments/assets/68661b6c-f54f-4d6e-892b-bd04c60286f4)             |
+| :-----------------------------------------------------------------------------------------------------------------: |
+| [`tmux`](https://github.com/tmux/tmux/wiki) + `nvims` + [`gemini-cli`](https://github.com/google-gemini/gemini-cli) |
 
 - [x] [LazyVim](https://github.com/LazyVim/LazyVim)
 - [x] [sainnhe/everforest](https://github.com/sainnhe/everforest)
@@ -53,18 +53,18 @@ git clone https://github.com/tuanlda78202/nvims.git ~/.config/nvim && nvim
 
 ## Documents
 
-* [Key Mapping & Customization](docs/keymapping.md)
+- [Key Mapping & Customization](docs/keymapping.md)
 
 ## Resources
 
-* [josean-dev/dev-environment-files](https://github.com/josean-dev/dev-environment-files)
-* [Boost your Coding Fu with VSCode and Vim](https://www.barbarianmeetscoding.com/boost-your-coding-fu-with-vscode-and-vim/)
+- [josean-dev/dev-environment-files](https://github.com/josean-dev/dev-environment-files)
+- [Boost your Coding Fu with VSCode and Vim](https://www.barbarianmeetscoding.com/boost-your-coding-fu-with-vscode-and-vim/)
 
 ## Contributors
 
 <p align="left">
-  <a href="https://github.com/tuanlda78202/nvims/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=tuanlda78202/nvims" />
+  <a href="https://github.com/PhanVanHoangAnh/nvims/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=PhanVanHoangAnh/nvims" />
   </a>
 </p>
 # nvim
