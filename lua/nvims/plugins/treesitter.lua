@@ -41,6 +41,8 @@ return {
 				"c",
 				"python",
 				"cpp",
+				"php",
+				"blade",
 			},
 			incremental_selection = {
 				enable = true,
