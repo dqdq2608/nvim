@@ -19,26 +19,11 @@ return {
 			},
 		})
 
-		-- A keymap to toggle the terminal
-		-- Using Ctrl + ` (backtick) for a VSCode-like feel.
-		-- Works in normal and insert mode.
 		vim.keymap.set(
 			{ "n", "i" },
 			"<Leader>tt",
 			"<cmd>ToggleTerm<CR>",
 			{ silent = true, noremap = true, desc = "Toggle terminal" }
 		)
-
-		-- Keymap to easily exit the terminal with Esc while in terminal mode AND also close/toggle it.
-		-- If you prefer Esc to only exit terminal insert mode back to normal mode (inside the terminal),
-		-- you can use: vim.keymap.set("t", "<Esc>", "<C-\\\\><C-n>", { noremap = true, silent = true, desc = "Exit terminal mode" })
-		-- Optional: If you want other keymaps specifically for when the terminal is open,
-		-- you can use an autocommand like this:
-		-- vim.cmd('autocmd! TermOpen term://*toggleterm#* lua << EOF')
-		-- vim.keymap.set("t", "<C-h>", "<Cmd>wincmd h<CR>", { noremap = true, silent = true, buffer = 0})
-		-- vim.keymap.set("t", "<C-j>", "<Cmd>wincmd j<CR>", { noremap = true, silent = true, buffer = 0})
-		-- vim.keymap.set("t", "<C-k>", "<Cmd>wincmd k<CR>", { noremap = true, silent = true, buffer = 0})
-		-- vim.keymap.set("t", "<C-l>", "<Cmd>wincmd l<CR>", { noremap = true, silent = true, buffer = 0})
-		-- vim.cmd('EOF')
 	end,
 }
