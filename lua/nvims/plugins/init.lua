@@ -1,7 +1,7 @@
 return {
 	"nvim-lua/plenary.nvim", -- lua functions that many plugins use
 	"christoomey/vim-tmux-navigator", -- tmux & split window navigation
-	{
+	--[[ {
 		"akinsho/bufferline.nvim",
 		version = "*", -- Phiên bản ổn định
 		dependencies = "nvim-tree/nvim-web-devicons", -- Để hiển thị icon
@@ -14,5 +14,5 @@ return {
 				},
 			})
 		end,
-	},
+	}, ]]
 }
