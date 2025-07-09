@@ -30,3 +30,14 @@ keymap.set("n", "<leader>tx", "<cmd>tabclose<CR>", { desc = "Close current tab" 
 keymap.set("n", "<leader>tn", "<cmd>tabn<CR>", { desc = "Go to next tab" }) --  go to next tab
 keymap.set("n", "<leader>tp", "<cmd>tabp<CR>", { desc = "Go to previous tab" }) --  go to previous tab
 keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer in new tab" }) --  move current buffer to new tab
+
+for i = 1, 9 do
+	vim.keymap.set("n", "<leader>t" .. i, function()
+		local tab_count = vim.fn.tabpagenr("$")
+		if i <= tab_count then
+			vim.cmd("tabnext " .. i)
+		else
+			vim.notify("Tab " .. i .. " không tồn tại", vim.log.levels.WARN)
+		end
+	end, { desc = "Go to tab " .. i })
+end
