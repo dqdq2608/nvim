@@ -13,6 +13,14 @@ return {
 		telescope.setup({
 			defaults = {
 				path_display = { "smart" },
+				layout_strategy = "horizontal",
+				layout_config = {
+					horizontal = {
+						height = 0.85,
+						width = 0.90,
+						preview_width = 0.55,
+					},
+				},
 				mappings = {
 					i = {
 						["<C-k>"] = actions.move_selection_previous, -- move to prev result

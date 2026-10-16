@@ -44,8 +44,27 @@ return {
 				keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts) -- see available code actions, in visual mode will apply to selection
 
 				opts.desc = "Smart rename"
-				keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts) -- smart rename
+				keymap.set("n", "<leader>rn", function()
+					local clients = vim.lsp.get_clients({ bufnr = vim.api.nvim_get_current_buf() })
+					local has_rename = false
 
+					for _, client in ipairs(clients) do
+						-- Bỏ qua Copilot khi gọi lệnh đổi tên
+						if client.name ~= "GitHub Copilot" and client.supports_method("textDocument/rename") then
+							has_rename = true
+							break
+						end
+					end
+
+					if has_rename then
+						vim.lsp.buf.rename()
+					else
+						vim.notify(
+							"Không tìm thấy PHP Language Server hỗ trợ Rename. Hãy chạy :Mason để cài phpactor!",
+							vim.log.levels.WARN
+						)
+					end
+				end, opts)
 				opts.desc = "Show buffer diagnostics"
 				keymap.set("n", "<leader>D", "<cmd>Telescope diagnostics bufnr=0<CR>", opts) -- show  diagnostics for file
 
@@ -82,6 +101,11 @@ return {
 			handlers = {
 				-- default handler for installed servers
 				function(server_name)
+					-- Nếu server tên là copilot thì bỏ qua, không chạy lspconfig
+					if server_name == "copilot" or server_name == "copilot-language-server" then
+						return
+					end
+
 					lspconfig[server_name].setup({
 						capabilities = capabilities,
 					})

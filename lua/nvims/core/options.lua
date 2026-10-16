@@ -1,5 +1,4 @@
 vim.cmd("let g:netrw_liststyle = 3")
-
 local opt = vim.opt -- for conciseness
 
 -- line numbers
@@ -45,3 +44,6 @@ opt.swapfile = false
 
 -- ensure hidden is set for plugins like toggleterm
 opt.hidden = true
+
+-- command to set for fullscreen neovide
+vim.g.neovide_fullscreen = true

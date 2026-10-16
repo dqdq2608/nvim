@@ -11,6 +11,17 @@ keymap.set("i", "jk", "<ESC>", { desc = "Exit insert mode with jk" })
 -- move lines faster
 keymap.set("n", "J", "5j", { desc = "Move down 5 lines" })
 keymap.set("n", "K", "5k", { desc = "Move up 5 lines" })
+-- Move current line down
+keymap.set("i", "<A-j>", "<Esc>:m .+1<CR>==gi")
+keymap.set("i", "<A-k>", "<Esc>:m .-2<CR>==gi")
+
+-- Move current line (normal mode, for when you're not typing)
+keymap.set("n", "<A-j>", ":m .+1<CR>==")
+keymap.set("n", "<A-k>", ":m .-2<CR>==")
+
+-- Move a selected block (visual mode) — for paragraphs/multi-line
+keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv")
+keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv")
 
 -- clear search highlights (space + n + h)
 keymap.set("n", "<leader>nh", ":nohl<CR>", { desc = "Clear search highlights" })

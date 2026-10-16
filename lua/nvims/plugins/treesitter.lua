@@ -1,16 +1,26 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
+	branch = "master",
 	event = { "BufReadPre", "BufNewFile" },
 	build = ":TSUpdate",
 	dependencies = {
 		"windwp/nvim-ts-autotag",
 	},
+
 	config = function()
-		-- import nvim-treesitter plugin
+		-- 1. Register the blade filetype for .blade.php files
+		vim.filetype.add({
+			pattern = {
+				[".*%.blade%.php"] = "blade",
+			},
+		})
+
+		-- 2. import nvim-treesitter plugin
 		local treesitter = require("nvim-treesitter.configs")
 
-		-- configure treesitter
-		treesitter.setup({ -- enable syntax highlighting
+		-- 3. configure treesitter
+		treesitter.setup({
+			-- enable syntax highlighting
 			highlight = {
 				enable = true,
 			},
@@ -42,7 +52,7 @@ return {
 				"python",
 				"cpp",
 				"php",
-				"blade",
+				"blade", -- Blade will now install automatically from here
 			},
 			incremental_selection = {
 				enable = true,

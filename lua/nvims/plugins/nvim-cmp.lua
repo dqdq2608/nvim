@@ -78,6 +78,9 @@ return {
 					ellipsis_char = "...",
 				}),
 			},
+			experimental = {
+				ghost_text = false, -- disables grey inline completion preview
+			},
 		})
 	end,
 }
