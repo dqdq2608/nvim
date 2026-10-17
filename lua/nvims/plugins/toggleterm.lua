@@ -9,7 +9,6 @@ return {
 			persist_size = true,
 			close_on_exit = true,
 		})
-
 		local Terminal = require("toggleterm.terminal").Terminal
 
 		-- Helper function to spawn a *brand new* independent terminal on the fly
