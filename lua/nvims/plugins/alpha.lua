@@ -7,28 +7,12 @@ return {
 
 		-- Set header
 		dashboard.section.header.val = {
-			"          _____                    _____                    _____                    _____                    _____          ",
-			"         /\\    \\                  /\\    \\                  /\\    \\                  /\\    \\                  /\\    \\         ",
-			"        /::\\____\\                /::\\____\\                /::\\    \\                /::\\____\\                /::\\    \\        ",
-			"       /::::|   |               /:::/    /                \\:::\\    \\              /::::|   |               /::::\\    \\       ",
-			"      /:::::|   |              /:::/    /                  \\:::\\    \\            /:::::|   |              /::::::\\    \\      ",
-			"     /::::::|   |             /:::/    /                    \\:::\\    \\          /::::::|   |             /:::/\\:::\\    \\     ",
-			"    /:::/|::|   |            /:::/____/                      \\:::\\    \\        /:::/|::|   |            /:::/__\\:::\\    \\    ",
-			"   /:::/ |::|   |            |::|    |                       /::::\\    \\      /:::/ |::|   |            \\:::\\   \\:::\\    \\   ",
-			"  /:::/  |::|   | _____      |::|    |     _____    ____    /::::::\\    \\    /:::/  |::|___|______    ___\\:::\\   \\:::\\    \\  ",
-			" /:::/   |::|   |/\\    \\     |::|    |    /\\    \\  /\\   \\  /:::/\\:::\\    \\  /:::/   |::::::::\\    \\  /\\   \\:::\\   \\:::\\    \\ ",
-			"/:: /    |::|   /::\\____\\    |::|    |   /::\\____\\/::\\   \\/:::/  \\:::\\____\\/:::/    |:::::::::\\____\\/::\\   \\:::\\   \\:::\\____\\",
-			"\\::/    /|::|  /:::/    /    |::|    |  /:::/    /\\:::\\  /:::/    \\::/    /\\::/    / ~~~~~/:::/    /\\:::\\   \\:::\\   \\::/    /",
-			" \\/____/ |::| /:::/    /     |::|    | /:::/    /  \\::::\\/:::/    / \\/____/  \\/____/      /:::/    /  \\:::\\   \\:::\\   \\/____/ ",
-			"         |::|/:::/    /      |::|____|/:::/    /    \\::::::/    /                       /:::/    /    \\:::\\   \\:::\\    \\     ",
-			"         |::::::/    /       |:::::::::::/    /      \\::::/____/                       /:::/    /      \\:::\\   \\:::\\____\\    ",
-			"         |:::::/    /        \\::::::::::/____/        \\:::\\    \\                      /:::/    /        \\:::\\  /:::/    /    ",
-			"         |::::/    /          ~~~~~~~~~~               \\:::\\    \\                    /:::/    /          \\::::\\/:::/    /     ",
-			"         /:::/    /                                     \\:::\\    \\                  /:::/    /            \\::::::/    /      ",
-			"        /:::/    /                                       \\:::\\____\\                /:::/    /              \\::::/    /       ",
-			"        \\::/    /                                         \\::/    /                \\::/    /                \\::/    /        ",
-			"         \\/____/                                           \\/____/                  \\/____/                  \\/____/         ",
-			"                                                                                                                             ",
+			"███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗",
+			"████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║",
+			"██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║",
+			"██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║",
+			"██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║",
+			"╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝",
 		}
 
 		-- Set menu
@@ -41,14 +25,35 @@ return {
 			dashboard.button("q", "  > Quit NVIM", "<cmd>qa<CR>"),
 		}
 
+		-- Set custom highlight for header
+		vim.cmd([[highlight AlphaHeader guifg=#A5D8FF]])
+		dashboard.section.header.opts.hl = "AlphaHeader"
+		dashboard.section.header.opts.position = "center"
+
+		-- Set shortcut color
+		vim.cmd([[highlight AlphaShortcut guifg=#A5D8FF gui=bold]])
+
+		for _, button in ipairs(dashboard.section.buttons.val) do
+			button.opts.hl_shortcut = "AlphaShortcut"
+		end
+
+		-- Vertical + horizontal centering layout
+		local header_height = #dashboard.section.header.val
+		local buttons_height = #dashboard.section.buttons.val * 2
+		local total_content_height = header_height + buttons_height + 2
+		local top_padding = math.max(2, math.floor((vim.fn.winheight(0) - total_content_height) / 2))
+
+		dashboard.opts.layout = {
+			{ type = "padding", val = top_padding },
+			dashboard.section.header,
+			{ type = "padding", val = 2 },
+			dashboard.section.buttons,
+		}
+
 		-- Send config to alpha
 		alpha.setup(dashboard.opts)
 
 		-- Disable folding on alpha buffer
 		vim.cmd([[autocmd FileType alpha setlocal nofoldenable]])
-
-		-- Set custom highlight for header
-		vim.cmd([[highlight AlphaHeader guifg=#A7C080]])
-		dashboard.section.header.opts.hl = "AlphaHeader"
 	end,
 }

@@ -6,7 +6,7 @@ return {
 		local lazy_status = require("lazy.status") -- to configure lazy pending updates count
 
 		local colors = {
-			blue = "#7FBBB3",
+			blue = "#A5D8FF",
 			green = "#A7C080",
 			violet = "#D699B6",
 			yellow = "#DBBC7F",
@@ -57,6 +57,14 @@ return {
 				theme = my_lualine_theme,
 			},
 			sections = {
+				lualine_a = {
+					{
+						"mode",
+						fmt = function(str)
+							return " " .. str
+						end,
+					},
+				},
 				lualine_x = {
 					{
 						lazy_status.updates,
