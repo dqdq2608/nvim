@@ -10,4 +10,5 @@ return {
 			vim.cmd("colorscheme everforest")
 		end,
 	},
+	{ "catppuccin/nvim", name = "catppuccin", lazy = false },
 }
