@@ -91,10 +91,11 @@ return {
 		-- Change the Diagnostic symbols in the sign column (gutter)
 		-- (not in youtube nvim video)
 		local signs = { Error = " ", Warn = " ", Hint = "󰠠 ", Info = " " }
+		local sign_text = {}
 		for type, icon in pairs(signs) do
-			local hl = "DiagnosticSign" .. type
-			vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
+			sign_text[vim.diagnostic.severity[type:upper()]] = icon
 		end
+		vim.diagnostic.config({ signs = { text = sign_text } })
 
 		mason_lspconfig.setup({
 			ensure_installed = {}, -- Add any servers you want to ensure are installed here
