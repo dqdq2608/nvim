@@ -1,67 +1,72 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
-	branch = "master",
-	event = { "BufReadPre", "BufNewFile" },
+	branch = "main",
+	lazy = false,
 	build = ":TSUpdate",
+
 	dependencies = {
 		"windwp/nvim-ts-autotag",
 	},
 
 	config = function()
-		-- 1. Register the blade filetype for .blade.php files
+		-- 1. Register Blade filetype
 		vim.filetype.add({
 			pattern = {
 				[".*%.blade%.php"] = "blade",
 			},
 		})
 
-		-- 2. import nvim-treesitter plugin
-		local treesitter = require("nvim-treesitter.configs")
+		-- 2. Initialize Tree-sitter
+		local treesitter = require("nvim-treesitter")
 
-		-- 3. configure treesitter
-		treesitter.setup({
-			-- enable syntax highlighting
-			highlight = {
-				enable = true,
-			},
-			-- enable indentation
-			indent = { enable = true },
-			-- enable autotagging (w/ nvim-ts-autotag plugin)
-			autotag = {
-				enable = true,
-			},
-			-- ensure these language parsers are installed
-			ensure_installed = {
-				"json",
-				"javascript",
-				"typescript",
-				"tsx",
-				"yaml",
-				"html",
-				"css",
-				"markdown",
-				"markdown_inline",
-				"bash",
-				"lua",
-				"vim",
-				"dockerfile",
-				"gitignore",
-				"query",
-				"vimdoc",
-				"c",
-				"python",
-				"cpp",
-				"php",
-				"blade", -- Blade will now install automatically from here
-			},
-			incremental_selection = {
-				enable = true,
-				keymaps = {
-					init_selection = "<C-space>",
-					node_incremental = "<C-space>",
-					scope_incremental = false,
-					node_decremental = "<bs>",
-				},
+		treesitter.setup({})
+
+		-- 3. Install language parsers
+		treesitter.install({
+			"json",
+			"javascript",
+			"typescript",
+			"tsx",
+			"yaml",
+			"html",
+			"css",
+			"markdown",
+			"markdown_inline",
+			"bash",
+			"lua",
+			"vim",
+			"dockerfile",
+			"gitignore",
+			"query",
+			"vimdoc",
+			"c",
+			"python",
+			"cpp",
+			"php",
+			"blade",
+		})
+
+		-- 4. Enable highlighting and indentation
+		vim.api.nvim_create_autocmd("FileType", {
+			group = vim.api.nvim_create_augroup("TreesitterSetup", { clear = true }),
+
+			callback = function(args)
+				local ok = pcall(vim.treesitter.start, args.buf)
+
+				if not ok then
+					return
+				end
+
+				vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+			end,
+		})
+
+		-- 5. Configure autotag independently
+		require("nvim-ts-autotag").setup({
+			opts = {
+				enable_close = true,
+				enable_rename = true,
+				enable_close_on_slash = false,
 			},
 		})
 	end,
