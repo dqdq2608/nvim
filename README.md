@@ -14,10 +14,7 @@
     <a href="#troubleshooting">Troubleshooting</a>
   </p>
 
-  <!--
-  Add your own screenshot to docs/images/preview.png, then uncomment:
-  <img src="docs/images/preview.png" width="900" alt="My Neovim workspace">
-  -->
+  <img src="docs/images/dashboard.png" width="900" alt="Neovim Alpha dashboard in kitty and tmux">
 </div>
 
 An independent Neovim configuration designed for development in the terminal. It can be installed on its own or managed as a Git submodule of my [dotfiles repository](https://github.com/dqdq2608/dotfiles), alongside Zsh, kitty and tmux.
@@ -26,13 +23,13 @@ An independent Neovim configuration designed for development in the terminal. It
 
 ### Prerequisites
 
-| Dependency | Purpose |
-| --- | --- |
-| [Neovim](https://github.com/neovim/neovim/releases) 0.12 | Editor/runtime used in the recent migration |
-| Git and curl | Plugin installation and updates |
-| [Nerd Font](https://github.com/ryanoasis/nerd-fonts) | Icons and terminal glyphs |
-| ripgrep (`rg`) | Fast project search |
-| C compiler, make and tar | Parser/build tooling |
+| Dependency                                                    | Purpose                                       |
+| ------------------------------------------------------------- | --------------------------------------------- |
+| [Neovim](https://github.com/neovim/neovim/releases) 0.12      | Editor/runtime used in the recent migration   |
+| Git and curl                                                  | Plugin installation and updates               |
+| [Nerd Font](https://github.com/ryanoasis/nerd-fonts)          | Icons and terminal glyphs                     |
+| ripgrep (`rg`)                                                | Fast project search                           |
+| C compiler, make and tar                                      | Parser/build tooling                          |
 | [Tree-sitter CLI](https://github.com/tree-sitter/tree-sitter) | Required for the new nvim-treesitter workflow |
 
 On Ubuntu/Debian:
@@ -100,47 +97,48 @@ Use `:Lazy restore` when a lockfile is present and you want its pinned plugin ve
 
 ### Configuration workflow
 
-| Area | Tools / behavior |
-| --- | --- |
-| Plugin management | [lazy.nvim](https://github.com/folke/lazy.nvim) |
-| Syntax parsing and highlighting | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) |
-| Markdown preview | [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) |
-| Command-line and notifications | [noice.nvim](https://github.com/folke/noice.nvim) |
-| HTML/XML tag editing | [nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag) |
-| Terminal integration | [kitty](https://sw.kovidgoyal.net/kitty/) and [tmux](https://github.com/tmux/tmux) via the parent dotfiles |
+| Area                            | Tools / behavior                                                                                           |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Plugin management               | [lazy.nvim](https://github.com/folke/lazy.nvim)                                                            |
+| Syntax parsing and highlighting | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)                                      |
+| Markdown preview                | [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim)                       |
+| Command-line and notifications  | [noice.nvim](https://github.com/folke/noice.nvim)                                                          |
+| HTML/XML tag editing            | [nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag)                                               |
+| Terminal integration            | [kitty](https://sw.kovidgoyal.net/kitty/) and [tmux](https://github.com/tmux/tmux) via the parent dotfiles |
 
 ### Additional features
 
 The supplied configuration description also lists these editor capabilities. Confirm their plugin names against the current checkout with `:Lazy` before publishing this inventory as the definitive feature list.
 
-| Category | Features from the supplied configuration description |
-| --- | --- |
-| Appearance | [Everforest](https://github.com/sainnhe/everforest), [lualine](https://github.com/nvim-lualine/lualine.nvim) |
-| Navigation | [nvim-tree](https://github.com/nvim-tree/nvim-tree.lua), [Telescope](https://github.com/nvim-telescope/telescope.nvim), [outline.nvim](https://github.com/hedyhli/outline.nvim) |
-| Editing | LSP, [nvim-cmp](https://github.com/hrsh7th/nvim-cmp), formatting and linting |
-| Git | [gitsigns](https://github.com/lewis6991/gitsigns.nvim), [lazygit.nvim](https://github.com/kdheepak/lazygit.nvim) |
-| Workflow | [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim), session management |
-| AI assistance | [copilot.vim](https://github.com/github/copilot.vim) |
-| Base distribution | [LazyVim](https://github.com/LazyVim/LazyVim), if used by this checkout |
+| Category          | Features from the supplied configuration description                                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Appearance        | [Everforest](https://github.com/sainnhe/everforest), [lualine](https://github.com/nvim-lualine/lualine.nvim)                                                                    |
+| Navigation        | [nvim-tree](https://github.com/nvim-tree/nvim-tree.lua), [Telescope](https://github.com/nvim-telescope/telescope.nvim), [outline.nvim](https://github.com/hedyhli/outline.nvim) |
+| Editing           | LSP, [nvim-cmp](https://github.com/hrsh7th/nvim-cmp), formatting and linting                                                                                                    |
+| Git               | [gitsigns](https://github.com/lewis6991/gitsigns.nvim), [lazygit.nvim](https://github.com/kdheepak/lazygit.nvim)                                                                |
+| Workflow          | [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim), session management                                                                                               |
+| AI assistance     | [copilot.vim](https://github.com/github/copilot.vim)                                                                                                                            |
+| Base distribution | [LazyVim](https://github.com/LazyVim/LazyVim), if used by this checkout                                                                                                         |
 
-<!--
-Add a workspace screenshot or feature screenshots here once they are in this repository.
-Example: ![Markdown editing](docs/images/markdown.png)
--->
+### Screenshots
+
+|                                    Telescope file search                                     |                                      Markdown rendering                                       |
+| :------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------: |
+| [![Telescope file picker and preview](docs/images/telescope.png)](docs/images/telescope.png) | [![Rendered Markdown with file explorer](docs/images/markdown.png)](docs/images/markdown.png) |
+|                                Find files with live previews                                 |                        Read and edit Markdown alongside the file tree                         |
+
+Click either screenshot to view it at full resolution.
 
 ## Documentation
 
-| Topic | Reference |
-| --- | --- |
-| Install and deploy all dotfiles | [Parent repository](https://github.com/dqdq2608/dotfiles) |
-| Neovim help | [Official help](https://neovim.io/doc/) |
-| Plugin management | [lazy.nvim documentation](https://lazy.folke.io/) |
-| Tree-sitter | [Neovim Tree-sitter documentation](https://neovim.io/doc/user/treesitter.html) |
-| Keyboard shortcuts | Inspect the local Lua keymaps and the editor's `:map` output |
-
-<!-- Enable the following entry after adding or verifying the actual documentation file:
-- [Key mappings & customization](docs/keymapping.md)
--->
+| Topic                           | Reference                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------ |
+| Install and deploy all dotfiles | [Parent repository](https://github.com/dqdq2608/dotfiles)                            |
+| Neovim help                     | [Official help](https://neovim.io/doc/)                                              |
+| Plugin management               | [lazy.nvim documentation](https://lazy.folke.io/)                                    |
+| Tree-sitter                     | [Neovim Tree-sitter documentation](https://neovim.io/doc/user/treesitter.html)       |
+| Keyboard shortcuts              | [Key mappings and customization](docs/keymapping.md)                                 |
+| Tree-sitter incident report     | [Vietnamese debugging runbook](docs/Neovim_012_Treesitter_Huong_Dan_Xu_Ly_Su_Co.pdf) |
 
 ## Troubleshooting
 
@@ -202,5 +200,5 @@ For dotfiles installations, commit changes to Neovim in this submodule repositor
 <!--
 Optional: add License, CI status, last-commit and contributors badges for
 dqdq2608/nvim once the license file and workflow names are verified.
-Do not reuse badges or screenshots belonging to another repository.
+Do not reuse badges belonging to another repository.
 -->
